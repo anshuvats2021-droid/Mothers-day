@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Mother's Day Momma ♥</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #ff6b9d;
+        --rose: #ff85a6;
+        --light-pink: #ffc2d4;
+        --peach: #ffb3ba;
+        --purple: #c792ea;
+        --yellow: #ffd93d;
+        --bg: #fff5f7;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #fff5f7 0%,
+          #ffe8f0 50%,
+          #ffd6e8 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated Background Hearts */
+      .heart-bg {
+        position: fixed;
+        font-size: 30px;
+        opacity: 0.15;
+        animation: floatHeart 15s infinite ease-in-out;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @keyframes floatHeart {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+
+        25% {
+          transform: translateY(-30px) rotate(10deg);
+        }
+
+        50% {
+          transform: translateY(-15px) rotate(-5deg);
+        }
+
+        75% {
+          transform: translateY(-40px) rotate(8deg);
+        }
+      }
+
+      /* Container */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Header with animation */
+      header {
+        text-align: center;
+        margin: 40px 0;
+        animation: slideInTop 1s ease-out;
+      }
+
+      @keyframes slideInTop {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        background: linear-gradient(
+          45deg,
+          var(--pink),
+          var(--purple),
+          var(--rose)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 10px rgba(255, 107, 157, 0.3);
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          filter: drop-shadow(0 0 5px rgba(255, 107, 157, 0.5));
+        }
+
+        to {
+          filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.8));
+        }
+      }
+
+      .subtitle {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.8rem, 5vw, 3.5rem);
+        color: var(--pink);
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      /* Balloons Container */
+      .balloons-section {
+        position: relative;
+        margin: 60px auto;
+        max-width: 900px;
+        animation: fadeInScale 1.2s ease-out 0.3s backwards;
+      }
+
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Floating Balloons */
+      .balloon-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 30px;
+        margin-bottom: 100px;
+        flex-wrap: wrap;
+        min-height: 200px;
+      }
+
+      .balloon {
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        animation: floatBalloon 3s ease-in-out infinite;
+      }
+
+      .balloon:nth-child(1) {
+        animation-delay: 0s;
+      }
+
+      .balloon:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+
+      .balloon:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      .balloon:nth-child(4) {
+        animation-delay: 1.5s;
+      }
+
+      .balloon:nth-child(5) {
+        animation-delay: 2s;
+      }
+
+      @keyframes floatBalloon {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      .balloon:hover {
+        transform: scale(1.15) !important;
+      }
+
+      .balloon-shape {
+        width: 100px;
+        height: 130px;
+        background: linear-gradient(
+          135deg,
+          var(--balloon-color) 0%,
+          var(--balloon-dark) 100%
+        );
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .balloon:hover .balloon-shape {
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .balloon-string {
+        position: absolute;
+        bottom: -60px;
+        left: 50%;
+        width: 2px;
+        height: 60px;
+        background: linear-gradient(
+          to bottom,
+          rgba(100, 100, 100, 0.8),
+          rgba(100, 100, 100, 0.3)
+        );
+        transform: translateX(-50%);
+      }
+
+      .balloon-shine {
+        position: absolute;
+        top: 20px;
+        left: 25px;
+        width: 30px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        transform: rotate(-45deg);
+      }
+
+      /* Balloon Colors */
+      .balloon:nth-child(1) {
+        --balloon-color: #ff6b9d;
+        --balloon-dark: #ff4081;
+      }
+
+      .balloon:nth-child(2) {
+        --balloon-color: #ffd93d;
+        --balloon-dark: #ffb300;
+      }
+
+      .balloon:nth-child(3) {
+        --balloon-color: #c792ea;
+        --balloon-dark: #9b59b6;
+      }
+
+      .balloon:nth-child(4) {
+        --balloon-color: #ff85a6;
+        --balloon-dark: #ff6b9d;
+      }
+
+      .balloon:nth-child(5) {
+        --balloon-color: #6bcf7f;
+        --balloon-dark: #4caf50;
+      }
+
+      .balloon.popped {
+        animation: popBalloon 0.6s ease-out forwards;
+      }
+
+      @keyframes popBalloon {
+        0% {
+          transform: scale(1);
+          opacity: 1;
+        }
+
+        50% {
+          transform: scale(1.3);
+          opacity: 0.8;
+        }
+
+        100% {
+          transform: scale(0);
+          opacity: 0;
+        }
+      }
+
+      /* Photo Reveal Section */
+      .photo-reveal {
+        position: relative;
+        max-width: 600px;
+        margin: 80px auto;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease-out;
+      }
+
+      .photo-reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .photo-frame {
+        position: relative;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+        border: 10px solid white;
+        background: white;
+        animation: photoGlow 2s ease-in-out infinite alternate;
+      }
+
+      @keyframes photoGlow {
+        from {
+          box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+        }
+
+        to {
+          box-shadow: 0 25px 70px rgba(255, 107, 157, 0.7);
+        }
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .photo-caption {
+        text-align: center;
+        margin-top: 30px;
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        color: var(--pink);
+        font-weight: 700;
+      }
+
+      /* Instruction Text */
+      .instruction {
+        text-align: center;
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: var(--purple);
+        margin: 30px 0;
+        animation: pulse 2s ease-in-out infinite;
+        font-weight: 600;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+
+        50% {
+          opacity: 0.7;
+          transform: scale(1.05);
+        }
+      }
+
+      /* Wishes Section */
+      .wishes-section {
+        margin: 80px auto;
+        max-width: 1000px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease-out;
+      }
+
+      .wishes-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .wishes-title {
+        text-align: center;
+        font-family: "Pacifico", cursive;
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--pink);
+        margin-bottom: 40px;
+      }
+
+      .wishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .wish-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(255, 107, 157, 0.2);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        animation: slideInWish 0.8s ease-out backwards;
+      }
+
+      .wish-card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+
+      .wish-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .wish-card:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .wish-card:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+
+      .wish-card:nth-child(5) {
+        animation-delay: 1s;
+      }
+
+      .wish-card:nth-child(6) {
+        animation-delay: 1.2s;
+      }
+
+      .wish-card:nth-child(7) {
+        animation-delay: 1.4s;
+      }
+
+      .wish-card:nth-child(8) {
+        animation-delay: 1.6s;
+      }
+
+      @keyframes slideInWish {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .wish-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          var(--pink),
+          var(--purple),
+          var(--rose)
+        );
+      }
+
+      .wish-card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 15px 40px rgba(255, 107, 157, 0.35);
+      }
+
+      .wish-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+      }
+
+      .wish-card h3 {
+        font-family: "Quicksand", sans-serif;
+        font-size: 1.5rem;
+        color: var(--pink);
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .wish-card p {
+        font-size: 1.1rem;
+        color: #555;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 60px 20px;
+        margin-top: 80px;
+      }
+
+      .final-message {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        background: linear-gradient(45deg, var(--pink), var(--purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .love-signature {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        color: var(--rose);
+        margin-top: 30px;
+      }
+
+      .signature-name {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: var(--pink);
+        margin-top: 15px;
+        font-weight: 700;
+      }
+
+      /* Confetti Animation */
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          opacity: 1;
+          transform: translateY(0) rotate(0deg);
+        }
+
+        100% {
+          opacity: 0;
+          transform: translateY(100vh) rotate(720deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .balloon-container {
+          gap: 20px;
+        }
+
+        .balloon-shape {
+          width: 70px;
+          height: 90px;
+        }
+
+        .balloon-string {
+          height: 40px;
+          bottom: -40px;
+        }
+
+        .wishes-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Background Hearts -->
+    <div class="heart-bg" style="top: 10%; left: 5%">💖</div>
+    <div class="heart-bg" style="top: 20%; right: 8%">💝</div>
+    <div class="heart-bg" style="top: 60%; left: 10%">💗</div>
+    <div class="heart-bg" style="bottom: 15%; right: 5%">💕</div>
+    <div class="heart-bg" style="top: 40%; left: 15%">🌸</div>
+    <div class="heart-bg" style="top: 70%; right: 12%">🌺</div>
+
+    <div class="container">
+      <header>
+        <h1>Happy Mother's Day</h1>
+        <p class="subtitle">Momma Pyari Momma 💖</p>
+      </header>
+
+      <div class="balloons-section">
+        <p class="instruction">
+          🎈 Click on the balloons to reveal your special surprise! 🎈
+        </p>
+
+        <div class="balloon-container" id="balloonContainer">
+          <div class="balloon" onclick="popBalloon(this)">
+            <div class="balloon-shape">
+              <div class="balloon-shine"></div>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon" onclick="popBalloon(this)">
+            <div class="balloon-shape">
+              <div class="balloon-shine"></div>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon" onclick="popBalloon(this)">
+            <div class="balloon-shape">
+              <div class="balloon-shine"></div>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon" onclick="popBalloon(this)">
+            <div class="balloon-shape">
+              <div class="balloon-shine"></div>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+          <div class="balloon" onclick="popBalloon(this)">
+            <div class="balloon-shape">
+              <div class="balloon-shine"></div>
+            </div>
+            <div class="balloon-string"></div>
+          </div>
+        </div>
+
+        <!-- Photo Reveal -->
+        <div class="photo-reveal" id="photoReveal">
+          <div class="photo-frame">
+            <img src="mom.png" alt="Our Beautiful Family" />
+          </div>
+          <p class="photo-caption">💕 My World, My Everything 💕</p>
+        </div>
+      </div>
+
+      <!-- Wishes Section -->
+      <div class="wishes-section" id="wishesSection">
+        <h2 class="wishes-title">✨ Special Wishes For You ✨</h2>
+
+        <div class="wishes-grid">
+          <div class="wish-card">
+            <div class="wish-icon">🌟</div>
+            <h3>You Are My Strength</h3>
+            <p>
+              Mom, you are the pillar of our family. Your strength inspires me
+              every single day to be a better person.
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">💖</div>
+            <h3>Unconditional Love</h3>
+            <p>
+              Your love knows no bounds. Thank you for loving me
+              unconditionally, even when I didn't deserve it.
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">🌹</div>
+            <h3>My Best Friend</h3>
+            <p>
+              You're not just my mother, you're my best friend, my confidant,
+              and my biggest cheerleader!
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">✨</div>
+            <h3>Beautiful Soul</h3>
+            <p>
+              Your kindness, compassion, and grace make the world a more
+              beautiful place. You are truly special.
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">🎁</div>
+            <h3>Greatest Gift</h3>
+            <p>
+              You are God's greatest gift to me. Every day with you is a
+              blessing that I cherish deeply.
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">🌈</div>
+            <h3>My Rainbow</h3>
+            <p>
+              After every storm, you are the rainbow in my life. Your smile
+              brings sunshine to my darkest days.
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">💝</div>
+            <h3>Forever Grateful</h3>
+            <p>
+              No words can express my gratitude for everything you've done.
+              Thank you for being YOU, Momma!
+            </p>
+          </div>
+
+          <div class="wish-card">
+            <div class="wish-icon">🏆</div>
+            <h3>World's Best Mom</h3>
+            <p>
+              You deserve all the awards, all the love, and all the happiness in
+              the world. You're simply the BEST!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p class="final-message">
+          I love you more than words can say, Momma Pyari Momma! 💕
+        </p>
+        <p class="love-signature">With All My Love ♥️</p>
+        <p class="signature-name">~ Anshu Vats ~</p>
+      </footer>
+    </div>
+
+    <script>
+      let balloonsPopped = 0;
+      const totalBalloons = 5;
+
+      function createConfetti(x, y) {
+        const colors = [
+          "#ff6b9d",
+          "#ffd93d",
+          "#c792ea",
+          "#ff85a6",
+          "#6bcf7f",
+          "#ffb3ba",
+        ];
+
+        for (let i = 0; i < 20; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.left = x + "px";
+          confetti.style.top = y + "px";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animation = `confettiFall ${Math.random() * 2 + 2}s linear forwards`;
+          confetti.style.animationDelay = Math.random() * 0.3 + "s";
+
+          const angle = Math.random() * 360;
+          const velocity = Math.random() * 100 + 50;
+          confetti.style.setProperty("--tx", Math.cos(angle) * velocity + "px");
+          confetti.style.setProperty("--ty", Math.sin(angle) * velocity + "px");
+
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 4000);
+        }
+      }
+
+      function popBalloon(balloon) {
+        const rect = balloon.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+
+        balloon.classList.add("popped");
+        createConfetti(x, y);
+
+        balloonsPopped++;
+
+        setTimeout(() => {
+          balloon.remove();
+        }, 600);
+
+        if (balloonsPopped === totalBalloons) {
+          setTimeout(() => {
+            revealPhoto();
+          }, 800);
+        }
+      }
+
+      function revealPhoto() {
+        const photoReveal = document.getElementById("photoReveal");
+        const wishesSection = document.getElementById("wishesSection");
+        const instruction = document.querySelector(".instruction");
+
+        instruction.style.display = "none";
+        photoReveal.classList.add("revealed");
+
+        setTimeout(() => {
+          wishesSection.classList.add("revealed");
+        }, 1000);
+
+        // Create celebration confetti
+        for (let i = 0; i < 100; i++) {
+          setTimeout(() => {
+            createConfetti(Math.random() * window.innerWidth, -20);
+          }, i * 30);
+        }
+      }
+    </script>
+  </body>
+</html>
